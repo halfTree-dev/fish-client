@@ -1,0 +1,4 @@
+{
+    "watchdog_client_send_interval_ms": 3000,
+    "watchdog_server_timeout_ms": 8000
+}

@@ -1,0 +1,5 @@
+{
+    "pwm_chip_motor1": 1,
+    "pwm_chip_motor2": 2,
+    "init_delay_ms": 5000
+}

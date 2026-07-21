@@ -1,0 +1,8 @@
+{
+    "broadcast_interval_ms": 1000,
+    "functions": [
+        { "function_name": "motor-only-tail-thruster" },
+        { "function_name": "gnss" },
+        { "function_name": "camera-usv", "path": "" }
+    ]
+}
