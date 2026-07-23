@@ -15,6 +15,7 @@ from src.processes.watchdog import watchdog_process
 from src.processes.broadcast import broadcast_process
 from src.devices.motor import motor_process
 from src.devices.gnss import gnss_process
+from src.devices.camera_usv import camera_process
 
 if __name__ == "__main__":
     # 进程间通信队列
@@ -58,6 +59,9 @@ if __name__ == "__main__":
                 args=(motor_receive_queue, ship_status_dictionary, config_status_dictionary,
                       mqtt_status_dictionary, watchdog_status_dictionary, logging_queue), daemon=True)),
             ("GNSS", multiprocessing.Process(target=gnss_process,
+                args=(ship_status_dictionary, config_status_dictionary,
+                      mqtt_status_dictionary, watchdog_status_dictionary, logging_queue), daemon=True)),
+            ("Camera_USV", multiprocessing.Process(target=camera_process,
                 args=(ship_status_dictionary, config_status_dictionary,
                       mqtt_status_dictionary, watchdog_status_dictionary, logging_queue), daemon=True)),
         ]

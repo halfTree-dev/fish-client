@@ -1,3 +1,4 @@
 paho-mqtt
 pyserial
 python-periphery
+ffmpeg-python

@@ -3,6 +3,7 @@
     "functions": [
         { "function_name": "motor-only-tail-thruster" },
         { "function_name": "gnss" },
-        { "function_name": "camera-usv", "path": "" }
+        { "function_name": "camera-usv", "mediamtx_path": "fish/{client_id}/cam0" },
+        { "function_name": "motor-gnss-data-export" }
     ]
 }

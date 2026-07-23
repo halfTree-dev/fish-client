@@ -61,3 +61,7 @@ MQTT 状态发送流：devices -> ship_status_dictionary -> broadcast -> mqtt_pu
 MQTT 看门狗发送流：watchdog -> mqtt_publish_queue
 
 此外，watchdog_status_dictionary、mqtt_publish_queue、config_status_dictionary 将影响进程行为。
+
+# FFMPEG
+
+应当安装 ffmpeg 适配 ffmpeg-python
