@@ -16,8 +16,8 @@ def _route_command_to_device(command_type: str,
                              device_receive_queues: dict
                              ) -> multiprocessing.Queue | None:
     # 根据 command_type 选择目标设备队列
-    if command_type == "motor_control":
-        return device_receive_queues.get("motor")
+    if command_type == "mechanical_arm_control" or command_type == "light_control":
+        return device_receive_queues.get("singlechip")
     return None
 
 

@@ -13,8 +13,9 @@ from src.services.mqtt import mqtt_process
 from src.processes.dispatch import dispatch_process
 from src.processes.watchdog import watchdog_process
 from src.processes.broadcast import broadcast_process
-from src.devices.motor import motor_process
-from src.devices.gnss import gnss_process
+from src.devices.camera import camera_process
+from src.devices.model import model_process
+from src.devices.singlechip import singlechip_process
 
 if __name__ == "__main__":
     # 进程间通信队列
@@ -22,11 +23,11 @@ if __name__ == "__main__":
     mqtt_publish_queue = multiprocessing.Queue()
     mqtt_receive_queue = multiprocessing.Queue()
     watchdog_receive_queue = multiprocessing.Queue()
-    motor_receive_queue = multiprocessing.Queue()
+    singlechip_receive_queue = multiprocessing.Queue()
 
     # 设备接收队列映射，供 dispatch 按 command_type 路由
     device_receive_queues = {
-        "motor": motor_receive_queue,
+        "singlechip": singlechip_receive_queue,
     }
 
     with multiprocessing.Manager() as manager:
@@ -54,12 +55,15 @@ if __name__ == "__main__":
             ("Broadcast", multiprocessing.Process(target=broadcast_process,
                 args=(mqtt_publish_queue, ship_status_dictionary, config_status_dictionary,
                       mqtt_status_dictionary, watchdog_status_dictionary, logging_queue), daemon=True)),
-            ("Motor", multiprocessing.Process(target=motor_process,
-                args=(motor_receive_queue, ship_status_dictionary, config_status_dictionary,
-                      mqtt_status_dictionary, watchdog_status_dictionary, logging_queue), daemon=True)),
-            ("GNSS", multiprocessing.Process(target=gnss_process,
-                args=(ship_status_dictionary, config_status_dictionary,
-                      mqtt_status_dictionary, watchdog_status_dictionary, logging_queue), daemon=True)),
+            ("Camera", multiprocessing.Process(target=camera_process,
+                args=(ship_status_dictionary, config_status_dictionary, mqtt_status_dictionary,
+                      watchdog_status_dictionary, logging_queue), daemon=True)),
+            ("Model", multiprocessing.Process(target=model_process,
+                args=(ship_status_dictionary, config_status_dictionary, mqtt_status_dictionary,
+                      watchdog_status_dictionary, logging_queue), daemon=True)),
+            ("SingleChip", multiprocessing.Process(target=singlechip_process,
+                args=(singlechip_receive_queue, ship_status_dictionary, config_status_dictionary, mqtt_status_dictionary,
+                      watchdog_status_dictionary, logging_queue), daemon=True)),
         ]
 
         for name, p in p_list:

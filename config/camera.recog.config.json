@@ -1,0 +1,18 @@
+{
+    "camera_recog_mediamtx_host": "127.0.0.1",
+    "camera_recog_mediamtx_port": 29962,
+    "camera_recog_mediamtx_user": "fish",
+    "camera_recog_mediamtx_pass_env_name": "CAMERA_MEDIAMTX_PASS",
+    "camera_recog_mediamtx_path": "fish/{client_id}/cam_recog",
+
+    "camera_restart_interval_s": 2,
+
+    "model_weight": "yolov8s.pt",
+    "model_device": 0,
+    "model_imgsz": 640,
+    "model_conf": 0.25,
+
+    "camera_recog_target_fps": 15,
+    "camera_recog_encoder": "libx264",
+    "camera_recog_preset": "ultrafast"
+}

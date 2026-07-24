@@ -1,6 +1,7 @@
 {
     "device_path": "/dev/ttyUSB1",
     "baud_rate": 115200,
+    "send_ping_interval_s": 0.5,
     "serial_timeout_s": 1.5,
     "retry_interval_s": 2.0
 }

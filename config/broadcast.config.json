@@ -1,8 +1,9 @@
 {
     "broadcast_interval_ms": 1000,
     "functions": [
-        { "function_name": "motor-only-tail-thruster" },
-        { "function_name": "gnss" },
-        { "function_name": "camera-usv", "path": "" }
+        { "function_name": "mechanical-arm" },
+        { "function_name": "light" },
+        { "function_name": "camera-rov-original", "mediamtx_path": "fish/{client_id}/cam_origin" },
+        { "function_name": "camera-rov-recog", "mediamtx_path": "fish/{client_id}/cam_recog" }
     ]
 }

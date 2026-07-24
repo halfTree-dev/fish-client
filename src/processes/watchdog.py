@@ -59,9 +59,12 @@ def watchdog_process(mqtt_publish_queue: multiprocessing.Queue,
     raw_functions = broadcast_config.get("functions", [])
     functions = []
     for func in raw_functions:
-        func_copy = dict(func)
-        if "path" in func_copy:
-            func_copy["path"] = func_copy["path"].replace("{client_id}", client_id)
+        func_copy = {}
+        for key, value in dict(func).items():
+            if isinstance(value, str):
+                func_copy[key] = value.replace("{client_id}", client_id)
+            else:
+                func_copy[key] = value
         functions.append(func_copy)
 
     # 注册消息的发布主题，同时将 {client_id} 替换为船的真实 ID

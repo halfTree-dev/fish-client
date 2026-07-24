@@ -1,0 +1,15 @@
+{
+    "camera_rtsp_host": "192.168.1.168",
+    "camera_rtsp_port": 554,
+    "camera_rtsp_path": "stream1?transport=tcp&tcp_nodelay=1&pixel_format=yuv420p",
+    "camera_rtsp_user": "admin",
+    "camera_rtsp_password_env_name": "CAMERA_RTSP_PASS",
+
+    "camera_mediamtx_host": "127.0.0.1",
+    "camera_mediamtx_port": 29962,
+    "camera_mediamtx_user": "fish",
+    "camera_mediamtx_pass_env_name": "CAMERA_MEDIAMTX_PASS",
+    "camera_mediamtx_path": "fish/{client_id}/cam_origin",
+
+    "camera_restart_interval_s": 2
+}
