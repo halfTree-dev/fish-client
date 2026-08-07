@@ -11,7 +11,7 @@ import serial
 
 from src.tools.logger import add_log
 
-# $GPGGA 语句的默认解析结构
+# $GNGGA 语句的默认解析结构
 DEFAULT_GNSS_DATA = {
     "utc_time": "",
     "latitude": "",
@@ -25,8 +25,8 @@ DEFAULT_GNSS_DATA = {
 }
 
 
-def _parse_gpgga(nmea_sentence: str) -> dict:
-    # 解析 $GPGGA 语句，字段不足时返回空字典
+def _parse_gngga(nmea_sentence: str) -> dict:
+    # 解析 $GNGGA 语句，字段不足时返回空字典
     fields = nmea_sentence.split(",")
     if len(fields) < 10:
         return {}
@@ -94,8 +94,8 @@ def gnss_process(ship_status_dictionary: multiprocessing.managers.DictProxy,
                 raw_line = gnss_serial.readline()
                 gnss_message = raw_line.decode(errors="ignore").strip()
                 if gnss_message:
-                    if gnss_message.startswith("$GPGGA"):
-                        parsed = _parse_gpgga(gnss_message)
+                    if gnss_message.startswith("$GNGGA"):
+                        parsed = _parse_gngga(gnss_message)
                         if parsed:
                             gnss_data = dict(ship_status_dictionary.get("gnss_data", DEFAULT_GNSS_DATA))
                             gnss_data.update(parsed)
