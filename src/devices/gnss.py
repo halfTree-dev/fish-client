@@ -25,6 +25,14 @@ DEFAULT_GNSS_DATA = {
 }
 
 
+def _nmea_coord_to_decimal(raw: str, is_longitude: bool) -> float:
+    # 经纬度转为十进制度
+    idx = 3 if is_longitude else 2
+    degrees = float(raw[:idx])
+    minutes = float(raw[idx:])
+    return degrees + minutes / 60.0
+
+
 def _parse_gngga(nmea_sentence: str) -> dict:
     # 解析 $GNGGA 语句，字段不足时返回空字典
     fields = nmea_sentence.split(",")
@@ -33,9 +41,9 @@ def _parse_gngga(nmea_sentence: str) -> dict:
     try:
         return {
             "utc_time": fields[1],
-            "latitude": fields[2],
+            "latitude": _nmea_coord_to_decimal(fields[2], False),
             "latitude_dir": fields[3],
-            "longitude": fields[4],
+            "longitude": _nmea_coord_to_decimal(fields[4], True),
             "longitude_dir": fields[5],
             "gps_status": int(fields[6] or 0),
             "satellites": int(fields[7] or 0),
